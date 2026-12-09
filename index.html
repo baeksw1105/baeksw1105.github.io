@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>백승원 | 명쾌한 생각과 부드러운 일상을 기록하는 사람</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Pretendard Webfont -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'Pretendard', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        soft: {
+                            bg: '#FAF9F6',
+                            card: 'rgba(255, 255, 255, 0.75)',
+                            lavender: '#E8E4F8',
+                            lavenderDark: '#7C6EE6',
+                            peach: '#FDE8E0',
+                            peachDark: '#E88B6B',
+                            mint: '#E0F4EE',
+                            mintDark: '#47A88D',
+                            sky: '#E2F0FB',
+                            skyDark: '#5596D6',
+                            ink: '#22242A',
+                            muted: '#686D7A'
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(34, 36, 42, 0.06)',
+                        'soft-hover': '0 20px 45px -12px rgba(124, 110, 230, 0.14)',
+                        'glass': '0 8px 32px 0 rgba(31, 38, 135, 0.04)',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-delayed': 'float 7s ease-in-out 2s infinite',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-12px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAF9F6;
+            color: #22242A;
+            overflow-x: hidden;
+            word-break: keep-all;
+        }
+
+        /* Ambient Soft Blobs */
+        .ambient-blob {
+            position: fixed;
+            border-radius: 9999px;
+            filter: blur(80px);
+            z-index: -1;
+            opacity: 0.65;
+            pointer-events: none;
+            transition: all 1s ease;
+        }
+
+        /* Glassmorphism Utility */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+        }
+
+        .glass-pill {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF9F6;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #DCD9E8;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #BDB7D6;
+        }
+
+        /* Card Lift Transition */
+        .soft-card {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
+        }
+        .soft-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 45px -12px rgba(124, 110, 230, 0.14);
+            border-color: rgba(124, 110, 230, 0.25);
+        }
+
+        /* Toast Notification */
+        #toast-container {
+            transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-soft-lavender selection:text-soft-lavenderDark">
+
+    <!-- Soft Ambient Background Gradients -->
+    <div class="ambient-blob w-[420px] h-[420px] bg-soft-lavender -top-24 -left-24 animate-float"></div>
+    <div class="ambient-blob w-[380px] h-[380px] bg-soft-sky top-1/3 -right-24 animate-float-delayed"></div>
+    <div class="ambient-blob w-[450px] h-[450px] bg-soft-mint bottom-0 left-1/4 animate-float"></div>
+
+    <!-- Floating Navigation Bar -->
+    <header class="fixed top-4 left-0 right-0 z-40 px-4 sm:px-6">
+        <nav class="max-w-4xl mx-auto glass-panel rounded-full px-5 py-3 shadow-soft flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2.5 group">
+                <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-soft-lavenderDark to-soft-skyDark flex items-center justify-center text-white font-display font-bold text-sm shadow-sm group-hover:scale-105 transition-transform">
+                    SW
+                </div>
+                <span class="font-bold text-base tracking-tight text-soft-ink">백승원</span>
+            </a>
+
+            <div class="hidden md:flex items-center gap-7 text-sm font-medium text-soft-muted">
+                <a href="#about" class="hover:text-soft-lavenderDark transition-colors">나의 가치관</a>
+                <a href="#role-model" class="hover:text-soft-lavenderDark transition-colors">존경하는 전문가</a>
+                <a href="#interests" class="hover:text-soft-lavenderDark transition-colors">일상과 취미</a>
+                <a href="#guestbook" class="hover:text-soft-lavenderDark transition-colors">방명록</a>
+            </div>
+
+            <a href="#guestbook" class="text-xs sm:text-sm font-semibold px-4 py-2 rounded-full bg-soft-ink text-white hover:bg-soft-lavenderDark transition-colors shadow-sm">
+                인사 건네기
+            </a>
+        </nav>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-28 pb-24 space-y-24 sm:space-y-32">
+
+        <!-- 1. HERO SECTION -->
+        <section id="hero" class="pt-6 sm:pt-12 flex flex-col items-center text-center">
+            <!-- Interactive Status Pill -->
+            <button id="status-toggle" onclick="cycleStatus()" title="클릭해서 현재 상태를 변경해보세요" class="group mb-7 glass-pill px-4 py-2 rounded-full shadow-soft flex items-center gap-2.5 hover:scale-[1.02] active:scale-95 transition-all cursor-pointer">
+                <span class="relative flex h-2.5 w-2.5">
+                    <span id="status-ping" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span id="status-dot" class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                </span>
+                <span id="status-text" class="text-xs sm:text-sm font-medium text-soft-ink">여유로운 탐구 중 · 새로운 아이디어 정리</span>
+                <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-soft-muted group-hover:rotate-180 transition-transform duration-500"></i>
+            </button>
+
+            <!-- Hero Visual Avatar / Emblem -->
+            <div class="relative mb-8">
+                <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-[2.2rem] bg-gradient-to-br from-white via-soft-lavender to-soft-mint p-1.5 shadow-soft animate-float">
+                    <div class="w-full h-full rounded-[1.85rem] bg-white/85 backdrop-blur-sm flex items-center justify-center relative overflow-hidden">
+                        <!-- Calm & Clear Geometric Identity Emblem SVG -->
+                        <svg class="w-16 h-16 text-soft-lavenderDark" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="14" y="14" width="36" height="36" rx="12" fill="url(#calmGrad)" fill-opacity="0.18" stroke="currentColor" stroke-width="2.2"/>
+                            <circle cx="32" cy="32" r="8" stroke="#47A88D" stroke-width="2.2"/>
+                            <circle cx="32" cy="32" r="2.5" fill="#7C6EE6"/>
+                            <defs>
+                                <linearGradient id="calmGrad" x1="14" y1="14" x2="50" y2="50" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#7C6EE6"/>
+                                    <stop offset="1" stop-color="#47A88D"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                </div>
+                <!-- Floating Decorative Badges -->
+                <div class="absolute -right-7 -top-2 glass-pill px-3 py-1 rounded-2xl shadow-sm text-xs font-semibold text-soft-mintDark flex items-center gap-1">
+                    <i data-lucide="terminal" class="w-3.5 h-3.5"></i> Pythonic Mindset
+                </div>
+                <div class="absolute -left-6 -bottom-2 glass-pill px-3 py-1 rounded-2xl shadow-sm text-xs font-semibold text-soft-lavenderDark flex items-center gap-1">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Clarity & Calm
+                </div>
+            </div>
+
+            <!-- Main Headline -->
+            <p class="font-display text-xs sm:text-sm font-semibold tracking-widest uppercase text-soft-lavenderDark mb-3">
+                BAEK SEUNGWON · THOUGHTFUL EXPLORER
+            </p>
+            <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-soft-ink leading-[1.25] max-w-2xl mb-5">
+                단순함의 명쾌함과 따뜻한 일상을<br class="hidden sm:inline" /> 기록하는 사람, <span class="bg-gradient-to-r from-soft-lavenderDark via-soft-mintDark to-soft-skyDark bg-clip-text text-transparent">백승원</span>입니다.
+            </h1>
+            <p class="text-base sm:text-lg text-soft-muted max-w-xl leading-relaxed mb-9">
+                복잡한 문제를 명료하게 풀어내는 사고방식을 지향하며, 파이썬의 창시자 귀도 반 로섬의 철학에서 영감을 얻습니다. 틈틈이 즐기는 가벼운 게임과 사색으로 일상의 균형을 채웁니다.
+            </p>
+
+            <!-- Hero Action Buttons -->
+            <div class="flex flex-wrap items-center justify-center gap-3.5">
+                <a href="#role-model" class="px-6 py-3.5 rounded-2xl bg-soft-lavenderDark text-white font-semibold text-sm sm:text-base shadow-soft hover:bg-[#6A5CD6] hover:-translate-y-0.5 transition-all flex items-center gap-2">
+                    <i data-lucide="book-open" class="w-4 h-4"></i>
+                    존경하는 전문가: 귀도 반 로섬
+                </a>
+                <a href="#about" class="px-6 py-3.5 rounded-2xl glass-panel text-soft-ink font-semibold text-sm sm:text-base shadow-soft hover:bg-white hover:-translate-y-0.5 transition-all flex items-center gap-2">
+                    <i data-lucide="compass" class="w-4 h-4 text-soft-mintDark"></i>
+                    나를 이루는 생각들
+                </a>
+            </div>
+        </section>
+
+        <!-- 2. ABOUT ME & CORE VALUES -->
+        <section id="about" class="space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                    <span class="text-xs font-bold tracking-wider uppercase text-soft-lavenderDark">ABOUT & CORE VALUES</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-soft-ink mt-1">나를 이루는 생각과 태도</h2>
+                </div>
+                <p class="text-sm text-soft-muted max-w-md">
+                    서두르기보다 본질을 살피고, 주변 사람들과 온화하게 호흡하며 성장하는 일상을 추구합니다.
+                </p>
+            </div>
+
+            <!-- Intro Narrative Card -->
+            <div class="glass-panel rounded-3xl p-6 sm:p-8 shadow-soft">
+                <div class="grid md:grid-cols-12 gap-6 items-center">
+                    <div class="md:col-span-8 space-y-3">
+                        <h3 class="text-lg sm:text-xl font-bold text-soft-ink">
+                            "복잡함은 덜어내고, 본질과 배려는 더합니다"
+                        </h3>
+                        <p class="text-sm sm:text-base text-soft-muted leading-relaxed">
+                            안녕하세요, <strong class="text-soft-ink font-semibold">백승원</strong>입니다. 저는 어떤 주제든 차분하게 구조를 파악하고, 누구나 이해하기 쉽게 정리해 나가는 과정을 좋아합니다. 집중해서 탐구한 뒤에는 가볍게 <strong class="text-soft-ink font-semibold">리그 오브 레전드(LoL)</strong> 한 판을 즐기며 머리를 식히고, 다시 새로운 호기심을 향해 나아가는 균형 잡힌 리듬을 소중히 여깁니다.
+                        </p>
+                    </div>
+                    <div class="md:col-span-4 grid grid-cols-2 gap-3">
+                        <div class="bg-soft-lavender/60 rounded-2xl p-4 text-center">
+                            <div class="text-xl sm:text-2xl font-display font-bold text-soft-lavenderDark">Clarity</div>
+                            <div class="text-xs text-soft-muted mt-1">명쾌한 사고</div>
+                        </div>
+                        <div class="bg-soft-mint/60 rounded-2xl p-4 text-center">
+                            <div class="text-xl sm:text-2xl font-display font-bold text-soft-mintDark">Pythonic</div>
+                            <div class="text-xs text-soft-muted mt-1">간결함의 미학</div>
+                        </div>
+                        <div class="bg-soft-sky/60 rounded-2xl p-4 text-center">
+                            <div class="text-xl sm:text-2xl font-display font-bold text-soft-skyDark">Harmony</div>
+                            <div class="text-xs text-soft-muted mt-1">다정한 협업</div>
+                        </div>
+                        <div class="bg-soft-peach/60 rounded-2xl p-4 text-center">
+                            <div class="text-xl sm:text-2xl font-display font-bold text-soft-peachDark">Balance</div>
+                            <div class="text-xs text-soft-muted mt-1">일상의 재충전</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3 Core Mindset Cards -->
+            <div class="grid sm:grid-cols-3 gap-5">
+                <!-- Value 1 -->
+                <div class="glass-panel soft-card rounded-3xl p-6 shadow-soft flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-soft-lavender flex items-center justify-center text-soft-lavenderDark mb-5">
+                            <i data-lucide="layers" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-soft-ink mb-2">본질을 꿰뚫는 간결함</h3>
+                        <p class="text-sm text-soft-muted leading-relaxed">
+                            불필요한 수식이나 복잡함을 덜어내고, 가장 핵심이 되는 원리와 구조를 차분하게 찾아내는 과정을 즐깁니다.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-black/5 flex items-center gap-2 text-xs font-medium text-soft-lavenderDark">
+                        <span>#구조적사고</span>
+                        <span>#명료함</span>
+                        <span>#깊이있는탐구</span>
+                    </div>
+                </div>
+
+                <!-- Value 2 -->
+                <div class="glass-panel soft-card rounded-3xl p-6 shadow-soft flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-soft-mint flex items-center justify-center text-soft-mintDark mb-5">
+                            <i data-lucide="message-circle-heart" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-soft-ink mb-2">상대를 배려하는 소통</h3>
+                        <p class="text-sm text-soft-muted leading-relaxed">
+                            대화에서도, 글에서도, 함께하는 팀 활동에서도 상대방이 편안하게 이해하고 공감할 수 있는 따뜻한 언어를 선택합니다.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-black/5 flex items-center gap-2 text-xs font-medium text-soft-mintDark">
+                        <span>#가독성</span>
+                        <span>#존중과경청</span>
+                        <span>#긍정적시너지</span>
+                    </div>
+                </div>
+
+                <!-- Value 3 -->
+                <div class="glass-panel soft-card rounded-3xl p-6 shadow-soft flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-soft-sky flex items-center justify-center text-soft-skyDark mb-5">
+                            <i data-lucide="sun" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-soft-ink mb-2">흔들리지 않는 평온함</h3>
+                        <p class="text-sm text-soft-muted leading-relaxed">
+                            예상치 못한 변수 앞에서도 조급해하지 않고 한 걸음 물러서서 전체 그림을 살피며 차분하게 해답을 모색합니다.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-black/5 flex items-center gap-2 text-xs font-medium text-soft-skyDark">
+                        <span>#마인드컨트롤</span>
+                        <span>#유연한태도</span>
+                        <span>#일상의여유</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. INSPIRATION & ROLE MODEL: GUIDO VAN ROSSUM -->
+        <section id="role-model" class="space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                    <span class="text-xs font-bold tracking-wider uppercase text-soft-mintDark">INSPIRATION & ROLE MODEL</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-soft-ink mt-1">존경하는 전문가, 귀도 반 로섬</h2>
+                </div>
+                <p class="text-sm text-soft-muted max-w-md">
+                    파이썬(Python)의 창시자가 보여준 '명쾌함과 배려의 철학'은 제 사고방식의 가장 큰 나침반입니다.
+                </p>
+            </div>
+
+            <!-- Main Feature Card for Guido van Rossum -->
+            <div class="glass-panel rounded-3xl p-6 sm:p-9 shadow-soft bg-gradient-to-br from-white/85 via-soft-mint/35 to-soft-lavender/35 border border-soft-mintDark/20">
+                <div class="grid lg:grid-cols-12 gap-8 items-center">
+                    <!-- Left: Profile & Philosophy -->
+                    <div class="lg:col-span-7 space-y-5">
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <span class="px-3.5 py-1 rounded-full bg-soft-mint text-soft-mintDark text-xs font-bold">
+                                Creator of Python
+                            </span>
+                            <span class="px-3.5 py-1 rounded-full bg-white/80 text-soft-muted text-xs font-semibold">
+                                Guido van Rossum · 자비로운 종신 독재자 (BDFL)
+                            </span>
+                        </div>
+
+                        <h3 class="text-2xl sm:text-3xl font-bold text-soft-ink leading-snug">
+                            "코드는 작성되는 시간보다 읽히는 시간이 훨씬 더 많습니다."
+                        </h3>
+
+                        <p class="text-sm sm:text-base text-soft-muted leading-relaxed">
+                            제가 가장 존경하고 좋아하는 전문가는 프로그래밍 언어 <strong class="text-soft-ink font-semibold">파이썬(Python)의 창시자, 귀도 반 로섬(Guido van Rossum)</strong>입니다. 그는 화려하고 난해한 기교 대신, 누구나 직관적으로 이해할 수 있는 <strong class="text-soft-ink font-semibold">가독성과 간결함</strong>을 최우선 가치로 삼았습니다.
+                        </p>
+
+                        <p class="text-sm sm:text-base text-soft-muted leading-relaxed">
+                            복잡한 문제를 단순하고 우아한 구조로 풀어내고, 수많은 사람들이 함께 성장할 수 있는 건강한 커뮤니티를 이끌어낸 그의 태도는 제가 일상을 살아가고 사람들과 소통하는 방식에 깊은 울림을 줍니다.
+                        </p>
+
+                        <!-- 3 Core Values Pills -->
+                        <div class="grid sm:grid-cols-3 gap-3 pt-2">
+                            <div class="bg-white/75 rounded-2xl p-4 border border-black/5">
+                                <div class="text-xs font-bold text-soft-mintDark mb-1">01 · Readability</div>
+                                <div class="text-sm font-bold text-soft-ink">명확한 소통</div>
+                                <p class="text-xs text-soft-muted mt-1">누구나 이해하기 쉬운 직관적인 표현과 배려</p>
+                            </div>
+                            <div class="bg-white/75 rounded-2xl p-4 border border-black/5">
+                                <div class="text-xs font-bold text-soft-skyDark mb-1">02 · Simplicity</div>
+                                <div class="text-sm font-bold text-soft-ink">단순함의 미학</div>
+                                <p class="text-xs text-soft-muted mt-1">복잡함 속에서 본질적인 핵심을 꿰뚫는 시선</p>
+                            </div>
+                            <div class="bg-white/75 rounded-2xl p-4 border border-black/5">
+                                <div class="text-xs font-bold text-soft-lavenderDark mb-1">03 · Community</div>
+                                <div class="text-sm font-bold text-soft-ink">따뜻한 리더십</div>
+                                <p class="text-xs text-soft-muted mt-1">함께 성장하는 커뮤니티를 향한 온화한 태도</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Interactive "The Zen of Python" Explorer -->
+                    <div class="lg:col-span-5">
+                        <div class="rounded-3xl bg-white/90 border border-soft-mintDark/20 p-6 shadow-soft flex flex-col justify-between space-y-5">
+                            <div class="flex items-center justify-between border-b border-black/5 pb-3.5">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-soft-peachDark"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-amber-300"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-soft-mintDark"></span>
+                                    <span class="ml-1.5 font-mono text-xs font-semibold text-soft-muted">import this</span>
+                                </div>
+                                <span id="zen-counter" class="font-mono text-xs text-soft-mintDark font-semibold">1 / 5</span>
+                            </div>
+
+                            <div class="py-3 space-y-3 min-h-[165px] flex flex-col justify-center">
+                                <p id="zen-en" class="font-mono text-base sm:text-lg font-semibold text-soft-ink leading-snug">
+                                    "Simple is better than complex."
+                                </p>
+                                <p id="zen-ko" class="text-sm font-bold text-soft-mintDark">
+                                    단순한 것이 복잡한 것보다 낫다.
+                                </p>
+                                <p id="zen-reflection" class="text-xs sm:text-sm text-soft-muted leading-relaxed bg-soft-bg p-3.5 rounded-2xl border border-black/5">
+                                    일상의 복잡한 고민 앞에서도 불필요한 욕심을 덜어내고, 가장 명확하고 본질적인 선택에 집중하게 해주는 문장입니다.
+                                </p>
+                            </div>
+
+                            <div class="flex items-center justify-between pt-2">
+                                <button onclick="prevZen()" class="px-3.5 py-2 rounded-xl bg-soft-bg hover:bg-soft-mint/50 text-soft-ink text-xs font-semibold transition-colors flex items-center gap-1 cursor-pointer">
+                                    <i data-lucide="chevron-left" class="w-4 h-4"></i> 이전 격언
+                                </button>
+                                <button onclick="nextZen()" class="px-4 py-2 rounded-xl bg-soft-mintDark text-white hover:bg-[#3A9279] text-xs font-semibold transition-colors flex items-center gap-1 shadow-sm cursor-pointer">
+                                    다음 격언 보기 <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. DAILY INTERESTS & HOBBIES (BALANCED BENTO GRID) -->
+        <section id="interests" class="space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                    <span class="text-xs font-bold tracking-wider uppercase text-soft-skyDark">DAILY INTERESTS & RECHARGE</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-soft-ink mt-1">일상을 채우는 작은 취미들</h2>
+                </div>
+                <p class="text-sm text-soft-muted max-w-md">
+                    호기심을 탐구하는 시간과 마음을 환기하는 소소한 즐거움이 조화를 이룹니다.
+                </p>
+            </div>
+
+            <!-- Balanced Bento Grid -->
+            <div class="grid md:grid-cols-12 gap-5">
+                <!-- Card 1: Python & Clean Structure (5 cols) -->
+                <div class="md:col-span-5 glass-panel soft-card rounded-3xl p-6 sm:p-7 shadow-soft flex flex-col justify-between bg-gradient-to-br from-white/80 to-soft-mint/30">
+                    <div>
+                        <div class="w-11 h-11 rounded-2xl bg-soft-mint flex items-center justify-center text-soft-mintDark mb-4">
+                            <i data-lucide="code-2" class="w-5 h-5"></i>
+                        </div>
+                        <span class="text-xs font-bold text-soft-mintDark">INTELLECTUAL CURIOSITY</span>
+                        <h3 class="text-lg font-bold text-soft-ink mt-1 mb-2">간결한 구조와 아이디어 탐색</h3>
+                        <p class="text-sm text-soft-muted leading-relaxed">
+                            귀도 반 로섬의 철학처럼 읽기 쉽고 깔끔한 로직을 구상하거나, 일상의 불편함을 단순한 아이디어로 정리해 보는 시간을 좋아합니다.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-black/5 flex flex-wrap gap-2 text-xs font-medium text-soft-mintDark">
+                        <span class="px-2.5 py-1 rounded-full bg-white/80">#Pythonic</span>
+                        <span class="px-2.5 py-1 rounded-full bg-white/80">#깔끔한정리</span>
+                    </div>
+                </div>
+
+                <!-- Card 2: Quiet Music & Reflection (4 cols) -->
+                <div class="md:col-span-4 glass-panel soft-card rounded-3xl p-6 sm:p-7 shadow-soft flex flex-col justify-between bg-gradient-to-br from-white/80 to-soft-lavender/30">
+                    <div>
+                        <div class="w-11 h-11 rounded-2xl bg-soft-lavender flex items-center justify-center text-soft-lavenderDark mb-4">
+                            <i data-lucide="headphones" class="w-5 h-5"></i>
+                        </div>
+                        <span class="text-xs font-bold text-soft-lavenderDark">CALM ATMOSPHERE</span>
+                        <h3 class="text-lg font-bold text-soft-ink mt-1 mb-2">잔잔한 음악과 사색</h3>
+                        <p class="text-sm text-soft-muted leading-relaxed">
+                            차분한 로파이(Lo-fi)나 어쿠스틱 연주곡을 들으며 하루의 생각을 정리하고, 마음이 편안해지는 나만의 속도를 유지합니다.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-black/5 flex flex-wrap gap-2 text-xs font-medium text-soft-lavenderDark">
+                        <span class="px-2.5 py-1 rounded-full bg-white/80">#산책과사색</span>
+                        <span class="px-2.5 py-1 rounded-full bg-white/80">#플레이리스트</span>
+                    </div>
+                </div>
+
+                <!-- Card 3: Compact League of Legends Hobby Card (3 cols) -->
+                <div class="md:col-span-3 glass-panel soft-card rounded-3xl p-6 shadow-soft flex flex-col justify-between bg-gradient-to-br from-white/80 to-soft-sky/35">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-11 h-11 rounded-2xl bg-soft-sky flex items-center justify-center text-soft-skyDark">
+                                <i data-lucide="gamepad-2" class="w-5 h-5"></i>
+                            </div>
+                            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-soft-sky text-soft-skyDark">취미 한 조각</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-soft-ink mb-2">리그 오브 레전드</h3>
+                        <p class="text-xs sm:text-sm text-soft-muted leading-relaxed">
+                            여가 시간에 즐기는 최애 게임입니다. 한타의 호흡을 맞추고 차분하게 운영을 설계하며 기분 좋게 리프레시합니다.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-3.5 border-t border-black/5">
+                        <button onclick="copyGamerTag()" class="w-full py-2 px-3 rounded-xl bg-white/85 hover:bg-white text-xs font-semibold text-soft-skyDark transition-colors flex items-center justify-center gap-1.5 cursor-pointer shadow-sm">
+                            <span>백승원#KR1</span>
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. GUESTBOOK & CONNECT -->
+        <section id="guestbook" class="space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                    <span class="text-xs font-bold tracking-wider uppercase text-soft-lavenderDark">CONNECT & GUESTBOOK</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-soft-ink mt-1">방명록 & 인사 건네기</h2>
+                    <p class="text-sm text-soft-muted mt-1">승원 님에게 반가운 인사나 나누고 싶은 좋은 글귀, 가벼운 안부를 남겨주세요.</p>
+                </div>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-6 items-start">
+                <!-- Guestbook Form -->
+                <div class="lg:col-span-5 glass-panel rounded-3xl p-6 sm:p-7 shadow-soft">
+                    <form id="guestbook-form" onsubmit="handleAddGuestbook(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-soft-ink mb-1.5">이름 / 닉네임</label>
+                            <input type="text" id="gb-name" required maxlength="20" placeholder="예: 지나가던 여행자" class="w-full px-4 py-3 rounded-2xl bg-white/85 border border-black/10 text-sm focus:outline-none focus:border-soft-lavenderDark focus:ring-2 focus:ring-soft-lavenderDark/20 transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-soft-ink mb-1.5">남기고 싶은 이야기</label>
+                            <textarea id="gb-message" required rows="3" maxlength="140" placeholder="승원님 안녕하세요! 페이지 분위기가 참 따뜻하고 차분하네요 :)" class="w-full px-4 py-3 rounded-2xl bg-white/85 border border-black/10 text-sm focus:outline-none focus:border-soft-lavenderDark focus:ring-2 focus:ring-soft-lavenderDark/20 transition-all resize-none"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-soft-ink mb-1.5">카드 무드 컬러</label>
+                            <div class="flex items-center gap-2.5">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="gb-color" value="lavender" checked class="sr-only peer">
+                                    <span class="block w-7 h-7 rounded-full bg-soft-lavender border-2 border-transparent peer-checked:border-soft-lavenderDark peer-checked:scale-110 transition-all"></span>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="gb-color" value="mint" class="sr-only peer">
+                                    <span class="block w-7 h-7 rounded-full bg-soft-mint border-2 border-transparent peer-checked:border-soft-mintDark peer-checked:scale-110 transition-all"></span>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="gb-color" value="sky" class="sr-only peer">
+                                    <span class="block w-7 h-7 rounded-full bg-soft-sky border-2 border-transparent peer-checked:border-soft-skyDark peer-checked:scale-110 transition-all"></span>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="gb-color" value="peach" class="sr-only peer">
+                                    <span class="block w-7 h-7 rounded-full bg-soft-peach border-2 border-transparent peer-checked:border-soft-peachDark peer-checked:scale-110 transition-all"></span>
+                                </label>
+                            </div>
+                        </div>
+                        <button type="submit" class="w-full py-3.5 rounded-2xl bg-soft-lavenderDark text-white font-semibold text-sm shadow-soft hover:bg-[#6A5CD6] transition-all flex items-center justify-center gap-2 cursor-pointer">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                            따뜻한 인사 남기기
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Guestbook Messages Wall -->
+                <div id="guestbook-list" class="lg:col-span-7 grid sm:grid-cols-2 gap-4">
+                    <!-- Rendered dynamically via JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Soft Footer -->
+    <footer class="border-t border-black/5 bg-white/40 backdrop-blur-md py-10 px-4">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-soft-muted">
+            <div class="flex items-center gap-2">
+                <span class="font-bold text-soft-ink">백승원 (Baek Seungwon)</span>
+                <span>·</span>
+                <span>Clarity, Curiosity & Calm Days</span>
+            </div>
+            <div class="flex items-center gap-5">
+                <a href="#hero" class="hover:text-soft-lavenderDark transition-colors">맨 위로</a>
+                <a href="#role-model" class="hover:text-soft-lavenderDark transition-colors">귀도 반 로섬</a>
+                <a href="#interests" class="hover:text-soft-lavenderDark transition-colors">일상과 취미</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Toast Notification -->
+    <div id="toast-container" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4">
+        <div class="glass-panel bg-soft-ink/90 text-white px-5 py-3 rounded-full shadow-lg flex items-center gap-2.5 text-xs sm:text-sm font-medium">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+            <span id="toast-message">알림 메시지</span>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // 1. Interactive Status Switcher (Balanced across exploration, philosophy, and casual gaming)
+        const statuses = [
+            { text: "여유로운 탐구 중 · 새로운 아이디어 정리", dot: "bg-emerald-500", ping: "bg-emerald-400" },
+            { text: "영감 충전 중 · The Zen of Python 읽는 시간", dot: "bg-teal-500", ping: "bg-teal-400" },
+            { text: "휴식 모드 · 잔잔한 음악과 함께 생각 정리", dot: "bg-violet-500", ping: "bg-violet-400" },
+            { text: "리프레시 · 가볍게 롤 한 판 즐기는 중", dot: "bg-sky-500", ping: "bg-sky-400" }
+        ];
+        let currentStatusIdx = 0;
+
+        function cycleStatus() {
+            currentStatusIdx = (currentStatusIdx + 1) % statuses.length;
+            const current = statuses[currentStatusIdx];
+            const textEl = document.getElementById('status-text');
+            const dotEl = document.getElementById('status-dot');
+            const pingEl = document.getElementById('status-ping');
+
+            textEl.textContent = current.text;
+            dotEl.className = `relative inline-flex rounded-full h-2.5 w-2.5 ${current.dot}`;
+            pingEl.className = `animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${current.ping}`;
+        }
+
+        // 2. Interactive "The Zen of Python" Explorer (Guido van Rossum)
+        const zenQuotes = [
+            {
+                en: '"Simple is better than complex."',
+                ko: "단순한 것이 복잡한 것보다 낫다.",
+                reflection: "일상의 복잡한 고민 앞에서도 불필요한 욕심을 덜어내고, 가장 명확하고 본질적인 선택에 집중하게 해주는 문장입니다."
+            },
+            {
+                en: '"Readability counts."',
+                ko: "가독성은 중요하다.",
+                reflection: "좋은 코드가 읽는 사람을 배려하듯, 우리의 말과 글 역시 상대방이 편안하게 이해할 수 있을 때 가장 큰 가치를 지닌다고 믿습니다."
+            },
+            {
+                en: '"Beautiful is better than ugly."',
+                ko: "아름다운 것이 추한 것보다 낫다.",
+                reflection: "억지스럽고 급하게 맞춘 결과물보다, 차분하게 다듬어 균형을 이룬 생각이 오래도록 깊은 여운을 남깁니다."
+            },
+            {
+                en: '"Now is better than never."',
+                ko: "지금 하는 것이 아예 안 하는 것보다 낫다.",
+                reflection: "완벽한 순간만 기다리며 망설이기보다, 작은 호기심이라도 오늘 바로 기록하고 시도해 보는 용기를 일깨워 줍니다."
+            },
+            {
+                en: '"Explicit is better than implicit."',
+                ko: "명시적인 것이 암시적인 것보다 낫다.",
+                reflection: "막연한 추측 대신 진심을 담아 분명하게 소통할 때, 서로 간의 신뢰와 따뜻한 협업이 시작됩니다."
+            }
+        ];
+        let currentZenIdx = 0;
+
+        function renderZen() {
+            const item = zenQuotes[currentZenIdx];
+            document.getElementById('zen-counter').textContent = `${currentZenIdx + 1} / ${zenQuotes.length}`;
+            document.getElementById('zen-en').textContent = item.en;
+            document.getElementById('zen-ko').textContent = item.ko;
+            document.getElementById('zen-reflection').textContent = item.reflection;
+        }
+
+        function nextZen() {
+            currentZenIdx = (currentZenIdx + 1) % zenQuotes.length;
+            renderZen();
+        }
+
+        function prevZen() {
+            currentZenIdx = (currentZenIdx - 1 + zenQuotes.length) % zenQuotes.length;
+            renderZen();
+        }
+
+        // 3. Guestbook Data & Interactive Wall
+        const colorStyles = {
+            lavender: "bg-soft-lavender/45 border-soft-lavenderDark/15",
+            peach: "bg-soft-peach/45 border-soft-peachDark/15",
+            mint: "bg-soft-mint/45 border-soft-mintDark/15",
+            sky: "bg-soft-sky/45 border-soft-skyDark/15"
+        };
+
+        let guestbookEntries = [
+            {
+                name: "파이썬러버",
+                message: "귀도 반 로섬을 존경하신다는 부분에서 깊이 공감했습니다! 'Simple is better than complex'는 삶에도 참 잘 어울리는 철학이죠.",
+                color: "mint",
+                date: "오늘"
+            },
+            {
+                name: "오후의 산책자",
+                message: "페이지 전체에서 차분하고 명쾌한 에너지가 느껴져요. 승원님의 사려 깊은 생각들이 잘 담긴 멋진 공간입니다 :)",
+                color: "lavender",
+                date: "2일 전"
+            },
+            {
+                name: "협곡의 친구",
+                message: "열심히 탐구하고 나서 가볍게 롤 한 판으로 기분 전환하는 리듬이 너무 보기 좋네요! 시간 맞을 때 가볍게 한 판 같이 해요.",
+                color: "sky",
+                date: "4일 전"
+            },
+            {
+                name: "다정한 동료",
+                message: "복잡함을 덜어내고 본질과 배려를 더한다는 문장이 오래 기억에 남습니다. 앞으로의 멋진 행보도 응원할게요!",
+                color: "peach",
+                date: "1주 전"
+            }
+        ];
+
+        function renderGuestbook() {
+            const list = document.getElementById('guestbook-list');
+            list.innerHTML = guestbookEntries.map(entry => {
+                const styleClass = colorStyles[entry.color] || colorStyles.lavender;
+                return `
+                    <div class="rounded-3xl p-5 border backdrop-blur-md shadow-soft ${styleClass} flex flex-col justify-between transition-transform hover:-translate-y-0.5">
+                        <p class="text-sm text-soft-ink leading-relaxed mb-4">
+                            "${escapeHtml(entry.message)}"
+                        </p>
+                        <div class="flex items-center justify-between text-xs text-soft-muted">
+                            <span class="font-bold text-soft-ink">${escapeHtml(entry.name)}</span>
+                            <span>${escapeHtml(entry.date)}</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function handleAddGuestbook(e) {
+            e.preventDefault();
+            const nameInput = document.getElementById('gb-name');
+            const msgInput = document.getElementById('gb-message');
+            const colorInput = document.querySelector('input[name="gb-color"]:checked');
+
+            guestbookEntries.unshift({
+                name: nameInput.value.trim(),
+                message: msgInput.value.trim(),
+                color: colorInput ? colorInput.value : 'lavender',
+                date: "방금 전"
+            });
+
+            renderGuestbook();
+            e.target.reset();
+            showToast("방명록에 따뜻한 메시지가 등록되었습니다!");
+        }
+
+        // 4. Utility Functions (Copy Riot ID & Toast & XSS Safe Escape)
+        function copyGamerTag() {
+            const tag = "백승원#KR1";
+            const tempInput = document.createElement("input");
+            tempInput.value = tag;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand("copy");
+                showToast(`Riot ID '${tag}'가 클립보드에 복사되었습니다!`);
+            } catch (err) {
+                showToast(`Riot ID: ${tag}`);
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        let toastTimeout;
+        function showToast(msg) {
+            const container = document.getElementById('toast-container');
+            const msgEl = document.getElementById('toast-message');
+            msgEl.textContent = msg;
+
+            container.classList.remove('opacity-0', 'translate-y-4');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                container.classList.add('opacity-0', 'translate-y-4');
+            }, 3000);
+        }
+
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        // Initial Render
+        renderGuestbook();
+    </script>
+</body>
+</html>
